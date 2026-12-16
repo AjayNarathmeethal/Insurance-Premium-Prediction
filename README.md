@@ -65,67 +65,8 @@ Insurance-Premium-Prediction/
 
 The notebook reads the dataset from `insurance.csv`. Add the dataset to the project root before running the notebook. The `.pkl` model file is loaded by the Streamlit application and should be kept in the same directory as `InsurancePremiumRegression.py`, unless you update the model path in the app.
 
-## Installation
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/<your-username>/<your-repository-name>.git
-cd <your-repository-name>
-```
-
-### 2. Create and activate a virtual environment (recommended)
-
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-macOS / Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-Create a `requirements.txt` file with:
-
-```text
-joblib
-matplotlib
-numpy
-pandas
-scikit-learn
-seaborn
-statsmodels
-streamlit
-```
-
-Then install the packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-For reproducible deployments, consider pinning the package versions used when the model was trained and saved. The serialized model was created with scikit-learn; loading it with a substantially different scikit-learn version may cause compatibility warnings or errors.
-
-## Run the Streamlit Application
-
-Make sure `InsurancePremiumPrediction.pkl` is in the project directory, then run:
-
-```bash
-streamlit run InsurancePremiumRegression.py
-```
-
-Streamlit will provide a local URL in the terminal (usually `http://localhost:8501`). Open it in your browser.
-
-### Using the application
+## Using the application
 
 1. Enter the individual's age.
 2. Enter the number of children.
@@ -136,6 +77,8 @@ Streamlit will provide a local URL in the terminal (usually `http://localhost:85
 7. View the estimated insurance charges displayed by the app.
 
 The current app input controls allow ages from 18 to 85, number of children from 0 to 10, and BMI values from 10 to 60. These are interface limits, not a guarantee that the model is reliable across the entire range. The dataset's recorded age range in the notebook is 18 to 64.
+
+![app screen](InsurancePremiumPrediction.png)
 
 ## Run the Notebook
 
@@ -172,20 +115,7 @@ The notebook saves the trained model as `InsurancePremiumPrediction.pkl` using `
 - The notebook's evaluation metric should be rerun with the corrected R² argument order, as described above.
 - Only load trusted `.pkl` files. Pickle-based model files can execute code when loaded.
 
-## Future Improvements
 
-- Correct and document the R² evaluation, and add further validation.
-- Package preprocessing and the estimator in a scikit-learn `Pipeline` to reduce the risk of training-serving feature mismatches.
-- Add automated tests for feature encoding and prediction.
-- Improve model comparison and validation using cross-validation and alternative regression algorithms.
-- Add clearer input validation and explain the limitations of estimates.
-- Deploy the Streamlit app using Streamlit Community Cloud.
-
-## Author
-
-**Your Name**
-
-- GitHub: [Your GitHub Profile](https://github.com/<your-username>)
 
 ---
 
